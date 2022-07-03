@@ -176,7 +176,7 @@ enum resource_type {
 typedef struct {
 	char *name;
 	enum resource_type type;
-	void *dst;
+	const void *dst;
 } ResourcePref;
 
 /* function declarations */
@@ -287,7 +287,7 @@ static int xerrordummy(Display *dpy, XErrorEvent *ee);
 static int xerrorstart(Display *dpy, XErrorEvent *ee);
 static void zoom(const Arg *arg);
 static void load_xresources(void);
-static void resource_load(XrmDatabase db, char *name, enum resource_type rtype, void *dst);
+static void resource_load(XrmDatabase db, char *name, enum resource_type rtype, const void *dst);
 
 /* variables */
 static const char broken[] = "broken";
@@ -2795,15 +2795,15 @@ zoom(const Arg *arg)
 }
 
 void
-resource_load(XrmDatabase db, char *name, enum resource_type rtype, void *dst)
+resource_load(XrmDatabase db, char *name, enum resource_type rtype, const void *dst)
 {
 	char *sdst = NULL;
 	int *idst = NULL;
 	float *fdst = NULL;
 
-	sdst = dst;
-	idst = dst;
-	fdst = dst;
+	sdst = (char*)dst;
+	idst = (int*)dst;
+	fdst = (float*)dst;
 
 	char fullname[256];
 	char *type;
