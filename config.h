@@ -9,8 +9,8 @@ static unsigned int borderpx        = 1;        /* border pixel of windows */
 static unsigned int snap            = 32;       /* snap pixel */
 static int showbar                  = 0;        /* 0 means no bar */
 static int topbar                   = 1;        /* 0 means bottom bar */
-static char font[]                  = "monospace:size=10";
-static char dmenufont[]             = "monospace:size=10";
+static char font[]                  = "monospace:size=15";
+static char dmenufont[]             = "monospace:size=15";
 static const char *fonts[]          = { font };
 static char normbgcolor[]           = "#222222";
 static char normbordercolor[]       = "#444444";
@@ -91,7 +91,8 @@ ResourcePref resources[] = {
 		{ "topbar",		INTEGER, &topbar },
 		{ "nmaster",		INTEGER, &nmaster },
 		{ "resizehints",	INTEGER, &resizehints },
-		{ "mfact",		FLOAT,	&mfact },
+		{ "mfact",		FLOAT, &mfact },
+		{ "font",		STRING, &font },
 };
 
 static const Key keys[] = {
